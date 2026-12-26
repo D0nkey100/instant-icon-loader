@@ -1,0 +1,51 @@
+[package]
+name = "pixelthumbs"
+version = "0.1.0"
+edition = "2021"
+description = "Fast, pixel-perfect Windows Explorer thumbnails for images and videos"
+
+[lib]
+name = "pixelthumbs_shell"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "pixelthumbs"
+path = "src/main.rs"
+
+[[bin]]
+name = "pixelwidgets"
+path = "src/widgets/main.rs"
+
+[dependencies]
+image = { version = "0.25.5", default-features = false, features = [
+    "png", "jpeg", "gif", "webp", "bmp", "tga", "tiff", "dds", "qoi", "pnm", "hdr", "ico",
+] }
+winreg = "0.52"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+tiny-skia = { version = "0.11", default-features = false, features = ["std", "simd"] }
+eframe = { version = "0.29", default-features = false, features = ["glow", "default_fonts"] }
+windows-core = "0.58"
+windows = { version = "0.58", features = [
+    "implement",
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Com",
+    "Win32_System_LibraryLoader",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_Controls_Dialogs",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_PropertiesSystem",
+] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+
+# See vendor/webbrowser/Cargo.toml for why this is replaced.
+[patch.crates-io]
+webbrowser = { path = "vendor/webbrowser" }

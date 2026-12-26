@@ -1,0 +1,7 @@
+# Minimal stand-in for the `webbrowser` crate. The real one links shlwapi (and
+# newer versions need dlltool), neither of which the self-contained GNU Rust
+# toolchain provides. The settings window only needs `open`.
+[package]
+name = "webbrowser"
+version = "1.0.2"
+edition = "2021"
