@@ -69,3 +69,7 @@ target\release\pixelwidgets.exe --uninstall
 After installing, add widgets from the tray icon or by right-clicking the
 desktop. Drag to move, scroll to resize, click a GIF or video to play or
 pause it. Settings are stored in `%APPDATA%\PixelWidgets\config.toml`.
+
+## License
+
+[Creative Commons Attribution 4.0 International](LICENSE) (CC BY 4.0).

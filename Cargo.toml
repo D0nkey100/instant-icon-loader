@@ -3,6 +3,7 @@ name = "pixelthumbs"
 version = "0.1.0"
 edition = "2021"
 description = "Fast, pixel-perfect Windows Explorer thumbnails for images and videos"
+license = "CC-BY-4.0"
 
 [lib]
 name = "pixelthumbs_shell"
